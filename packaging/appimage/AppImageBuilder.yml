@@ -1,4 +1,4 @@
-version: 0.4.0
+version: 0.4.1
 
 AppDir:
   path: ./AppDir
@@ -7,7 +7,7 @@ AppDir:
     id: sh.ghostkellz.phantomlink
     name: PhantomLink
     icon: phantomlink
-    version: 0.4.0
+    version: 0.4.1
     exec: usr/bin/phantomlink
 
   apt:

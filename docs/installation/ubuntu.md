@@ -6,10 +6,10 @@ Download the .deb package from the releases page:
 
 ```bash
 # Ubuntu 22.04+, Debian 12+
-wget https://github.com/ghostkellz/phantomlink/releases/latest/download/phantomlink_0.4.0_amd64.deb
+wget https://github.com/ghostkellz/phantomlink/releases/latest/download/phantomlink_0.4.1_amd64.deb
 
 # Install
-sudo apt install ./phantomlink_0.4.0_amd64.deb
+sudo apt install ./phantomlink_0.4.1_amd64.deb
 ```
 
 ## From PPA (Ubuntu)

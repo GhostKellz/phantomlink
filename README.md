@@ -228,8 +228,9 @@ MIT License - See [LICENSE](LICENSE) for details.
 
 ## Author
 
-**Christopher Kelley** <ckelley@ghostkellz.sh>
-**CK Technology** - 2025
+**Christopher Kelley** <ckelley@ghostkellz.sh> - 2026
+GitHub: [@GhostKellz](https://github.com/GhostKellz)
+GPG key: [ghostkellz.sh](https://ghostkellz.sh)
 
 ---
 

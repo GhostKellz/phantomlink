@@ -117,7 +117,7 @@ impl SpectrumAnalyzer {
                     egui::Vec2::new(bar_width * 0.8, bar_height),
                 );
 
-                painter.rect_filled(bar_rect, egui::Rounding::same(1.0), color);
+                painter.rect_filled(bar_rect, egui::CornerRadius::same(1), color);
             }
 
             // Draw frequency labels

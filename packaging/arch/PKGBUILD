@@ -1,6 +1,6 @@
 # Maintainer: Christopher Kelley <ckelley@ghostkellz.sh>
 pkgname=phantomlink
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="Professional audio mixer and interface control for Linux with RTX AI noise suppression"
 arch=('x86_64')

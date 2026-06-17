@@ -1,6 +1,6 @@
 pkgbase = phantomlink
 	pkgdesc = Professional audio mixer and interface control for Linux with RTX AI noise suppression
-	pkgver = 0.4.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	url = https://github.com/ghostkellz/phantomlink
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = phantomlink
 	optdepends = realtime-privileges: Real-time audio scheduling
 	provides = phantomlink
 	conflicts = phantomlink-git
-	source = phantomlink-0.4.0.tar.gz::https://github.com/ghostkellz/phantomlink/archive/v0.4.0.tar.gz
+	source = phantomlink-0.4.1.tar.gz::https://github.com/ghostkellz/phantomlink/archive/v0.4.1.tar.gz
 	sha256sums = SKIP
 
 pkgname = phantomlink

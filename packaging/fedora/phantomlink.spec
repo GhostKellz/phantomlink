@@ -1,5 +1,5 @@
 Name:           phantomlink
-Version:        0.4.0
+Version:        0.4.1
 Release:        1%{?dist}
 Summary:        Professional audio mixer and interface control for Linux
 
@@ -80,6 +80,12 @@ cargo test --release --locked || true
 %{_datadir}/icons/hicolor/*/apps/phantomlink.*
 
 %changelog
+* Wed Jun 17 2026 Christopher Kelley <ckelley@ghostkellz.sh> - 0.4.1-1
+- Migrate GUI to egui/eframe 0.34 API
+- Upgrade all dependencies to latest verified versions
+- Switch ghostwave-core git dependency to v0.3.1
+- Clear all cargo audit advisories; add deny.toml and Dependabot
+
 * Sat May 10 2026 Christopher Kelley <ckelley@ghostkellz.sh> - 0.4.0-1
 - Upgrade eframe 0.27 to 0.29
 - Wire AudioRouter into AudioEngine

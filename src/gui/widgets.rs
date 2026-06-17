@@ -190,7 +190,7 @@ impl ProfessionalMeter {
             let painter = ui.painter();
 
             // Background
-            painter.rect_filled(rect, egui::Rounding::same(3.0), theme.vu_meter_bg());
+            painter.rect_filled(rect, egui::CornerRadius::same(3), theme.vu_meter_bg());
 
             // Segmented meter style (like hardware)
             let segment_height = 3.0;
@@ -263,7 +263,7 @@ impl ProfessionalMeter {
                     egui::Color32::from_gray(35)
                 };
 
-                painter.rect_filled(segment_rect, egui::Rounding::same(1.0), color);
+                painter.rect_filled(segment_rect, egui::CornerRadius::same(1), color);
             }
 
             // Clip indicator at top
@@ -276,7 +276,7 @@ impl ProfessionalMeter {
             } else {
                 egui::Color32::from_gray(50)
             };
-            painter.rect_filled(clip_rect, egui::Rounding::same(1.0), clip_color);
+            painter.rect_filled(clip_rect, egui::CornerRadius::same(1), clip_color);
         }
     }
 }
@@ -355,8 +355,8 @@ impl ModernChannelStrip {
                     theme.channel_strip_border()
                 },
             ))
-            .rounding(egui::Rounding::same(12.0))
-            .inner_margin(egui::Margin::same(12.0))
+            .corner_radius(egui::CornerRadius::same(12))
+            .inner_margin(egui::Margin::same(12))
             .show(ui, |ui| {
                 ui.set_min_width(140.0);
                 ui.set_max_width(160.0);
@@ -548,8 +548,8 @@ impl ModernChannelStrip {
 
         egui::Frame::none()
             .fill(egui::Color32::from_rgba_premultiplied(0, 0, 0, 100))
-            .rounding(egui::Rounding::same(4.0))
-            .inner_margin(egui::Margin::same(4.0))
+            .corner_radius(egui::CornerRadius::same(4))
+            .inner_margin(egui::Margin::same(4))
             .show(ui, |ui| {
                 ui.style_mut().spacing.item_spacing.y = 2.0;
 
@@ -615,7 +615,7 @@ impl ModernChannelStrip {
             let painter = ui.painter();
 
             // Background track
-            painter.rect_filled(rect, egui::Rounding::same(3.0), theme.bg_highlight);
+            painter.rect_filled(rect, egui::CornerRadius::same(3), theme.bg_highlight);
 
             // Center line
             let center_x = rect.center().x;
@@ -741,7 +741,7 @@ pub fn glow_button(text: &str, color: egui::Color32) -> impl egui::Widget + '_ {
                 );
                 painter.rect_filled(
                     rect.expand(glow_radius),
-                    egui::Rounding::same(10.0 + glow_radius), // More rounded
+                    egui::CornerRadius::same((10.0 + glow_radius) as u8), // More rounded
                     glow_color,
                 );
             }
@@ -753,11 +753,12 @@ pub fn glow_button(text: &str, color: egui::Color32) -> impl egui::Widget + '_ {
                 egui::Color32::from_rgba_premultiplied(color.r(), color.g(), color.b(), 80)
             };
 
-            painter.rect_filled(rect, egui::Rounding::same(10.0), bg_color);
+            painter.rect_filled(rect, egui::CornerRadius::same(10), bg_color);
             painter.rect_stroke(
                 rect,
-                egui::Rounding::same(10.0),
+                egui::CornerRadius::same(10),
                 egui::Stroke::new(2.0, color),
+                egui::StrokeKind::Inside,
             );
 
             // Text
@@ -811,7 +812,7 @@ pub fn modern_glass_button<'a>(
             // Draw glass effect background
             ui.painter().rect(
                 rect,
-                egui::Rounding::same(12.0),
+                egui::CornerRadius::same(12),
                 bg_color,
                 egui::Stroke::new(
                     1.5,
@@ -821,6 +822,7 @@ pub fn modern_glass_button<'a>(
                         theme.medium_blue
                     },
                 ),
+                egui::StrokeKind::Inside,
             );
 
             // Add subtle inner glow for glass effect
@@ -828,9 +830,10 @@ pub fn modern_glass_button<'a>(
                 let inner_rect = rect.shrink(2.0);
                 ui.painter().rect(
                     inner_rect,
-                    egui::Rounding::same(10.0),
+                    egui::CornerRadius::same(10),
                     egui::Color32::TRANSPARENT,
                     egui::Stroke::new(1.0, egui::Color32::from_rgba_premultiplied(34, 197, 94, 60)),
+                    egui::StrokeKind::Inside,
                 );
             }
 
@@ -923,9 +926,10 @@ pub fn status_toggle_button<'a>(
 
             ui.painter().rect(
                 rect,
-                egui::Rounding::same(8.0),
+                egui::CornerRadius::same(8),
                 final_bg,
                 egui::Stroke::new(1.5, border_color),
+                egui::StrokeKind::Inside,
             );
 
             ui.painter().text(
@@ -978,7 +982,7 @@ pub fn enhanced_glow_button<'a>(
                     let glow_expand = (i + 1) as f32 * 2.0;
                     ui.painter().rect(
                         rect.expand(glow_expand),
-                        egui::Rounding::same(14.0 + glow_expand),
+                        egui::CornerRadius::same((14.0 + glow_expand) as u8),
                         egui::Color32::from_rgba_premultiplied(
                             glow_color.r(),
                             glow_color.g(),
@@ -986,6 +990,7 @@ pub fn enhanced_glow_button<'a>(
                             alpha,
                         ),
                         egui::Stroke::NONE,
+                        egui::StrokeKind::Inside,
                     );
                 }
             }
@@ -1009,9 +1014,10 @@ pub fn enhanced_glow_button<'a>(
 
             ui.painter().rect(
                 rect,
-                egui::Rounding::same(10.0),
+                egui::CornerRadius::same(10),
                 button_color,
                 egui::Stroke::new(1.5, glow_color),
+                egui::StrokeKind::Inside,
             );
 
             // Text with proper contrast

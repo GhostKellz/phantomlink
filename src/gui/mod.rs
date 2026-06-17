@@ -230,6 +230,12 @@ impl Default for PhantomlinkApp {
 }
 
 impl eframe::App for PhantomlinkApp {
+    // eframe 0.34.3 makes `ui` the required trait method; the existing per-frame
+    // logic remains in the (now deprecated) `update`, which eframe still calls
+    // every frame, so behavior is unchanged.
+    fn ui(&mut self, _ui: &mut egui::Ui, _frame: &mut eframe::Frame) {}
+
+    #[allow(deprecated)]
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         // Apply the new Wavelink theme with green accents and translucency
         self.theme.apply(ctx);
@@ -294,8 +300,8 @@ impl PhantomlinkApp {
         egui::Frame::none()
             .fill(self.theme.translucent_panel_bg())
             .stroke(egui::Stroke::new(1.5, self.theme.green_primary))
-            .rounding(egui::Rounding::same(16.0))
-            .inner_margin(egui::Margin::same(20.0))
+            .corner_radius(egui::CornerRadius::same(16))
+            .inner_margin(egui::Margin::same(20))
             .show(ui, |ui| {
                 ui.horizontal(|ui| {
                     // Logo and title with green accent
@@ -379,8 +385,8 @@ impl PhantomlinkApp {
         egui::Frame::none()
             .fill(self.theme.translucent_panel_bg())
             .stroke(egui::Stroke::new(1.0, self.theme.medium_blue))
-            .rounding(egui::Rounding::same(12.0))
-            .inner_margin(egui::Margin::same(16.0))
+            .corner_radius(egui::CornerRadius::same(12))
+            .inner_margin(egui::Margin::same(16))
             .show(ui, |ui| {
                 ui.horizontal(|ui| {
                     ui.spacing_mut().item_spacing.x = 8.0;
@@ -433,8 +439,8 @@ impl PhantomlinkApp {
         egui::Frame::none()
             .fill(self.theme.translucent_panel_bg())
             .stroke(egui::Stroke::new(1.0, self.theme.medium_blue))
-            .rounding(egui::Rounding::same(16.0))
-            .inner_margin(egui::Margin::same(24.0))
+            .corner_radius(egui::CornerRadius::same(16))
+            .inner_margin(egui::Margin::same(24))
             .show(ui, |ui| {
                 self.application_manager.render(ui);
             });
@@ -446,8 +452,8 @@ impl PhantomlinkApp {
             egui::Frame::none()
                 .fill(self.theme.translucent_input_bg())
                 .stroke(egui::Stroke::new(1.0, self.theme.accent_primary))
-                .rounding(egui::Rounding::same(12.0))
-                .inner_margin(egui::Margin::same(16.0))
+                .corner_radius(egui::CornerRadius::same(12))
+                .inner_margin(egui::Margin::same(16))
                 .show(ui, |ui| {
                     ui.set_min_width(450.0);
 
@@ -708,8 +714,8 @@ impl PhantomlinkApp {
             egui::Frame::none()
                 .fill(self.theme.translucent_input_bg())
                 .stroke(egui::Stroke::new(1.0, self.theme.green_primary))
-                .rounding(egui::Rounding::same(12.0))
-                .inner_margin(egui::Margin::same(16.0))
+                .corner_radius(egui::CornerRadius::same(12))
+                .inner_margin(egui::Margin::same(16))
                 .show(ui, |ui| {
                     ui.set_min_width(300.0);
 
@@ -743,8 +749,8 @@ impl PhantomlinkApp {
                     1.5,
                     egui::Color32::from_rgb(0xdc, 0x14, 0x3c),
                 )) // Focusrite red
-                .rounding(egui::Rounding::same(12.0))
-                .inner_margin(egui::Margin::same(20.0))
+                .corner_radius(egui::CornerRadius::same(12))
+                .inner_margin(egui::Margin::same(20))
                 .show(ui, |ui| {
                     // Header
                     ui.horizontal(|ui| {
@@ -842,7 +848,7 @@ impl PhantomlinkApp {
                                     } else {
                                         self.theme.input_bg
                                     })
-                                    .rounding(egui::Rounding::same(4.0));
+                                    .corner_radius(egui::CornerRadius::same(4));
 
                                     if ui.add(button).on_hover_text(mode.description()).clicked() {
                                         self.scarlett_air_mode = *mode;
@@ -1098,8 +1104,8 @@ impl PhantomlinkApp {
             egui::Frame::none()
                 .fill(self.theme.translucent_input_bg())
                 .stroke(egui::Stroke::new(1.0, self.theme.warning))
-                .rounding(egui::Rounding::same(12.0))
-                .inner_margin(egui::Margin::same(16.0))
+                .corner_radius(egui::CornerRadius::same(12))
+                .inner_margin(egui::Margin::same(16))
                 .show(ui, |ui| {
                     ui.horizontal(|ui| {
                         ui.label(
@@ -1120,8 +1126,8 @@ impl PhantomlinkApp {
         egui::Frame::none()
             .fill(self.theme.translucent_panel_bg())
             .stroke(egui::Stroke::new(1.0, self.theme.bg_highlight))
-            .rounding(egui::Rounding::same(12.0))
-            .inner_margin(egui::Margin::same(20.0))
+            .corner_radius(egui::CornerRadius::same(12))
+            .inner_margin(egui::Margin::same(20))
             .show(ui, |ui| {
                 // --- INPUTS section ---
                 ui.horizontal(|ui| {
@@ -1185,7 +1191,7 @@ impl PhantomlinkApp {
                                 egui::vec2(4.0, 20.0),
                             );
                             ui.painter()
-                                .rect_filled(badge_rect, egui::Rounding::same(2.0), badge_color);
+                                .rect_filled(badge_rect, egui::CornerRadius::same(2), badge_color);
                         }
 
                         if response.volume_changed
@@ -1212,8 +1218,8 @@ impl PhantomlinkApp {
                         egui::Frame::none()
                             .fill(self.theme.vu_meter_bg())
                             .stroke(egui::Stroke::new(1.0, self.theme.bg_highlight))
-                            .rounding(egui::Rounding::same(8.0))
-                            .inner_margin(egui::Margin::same(8.0))
+                            .corner_radius(egui::CornerRadius::same(8))
+                            .inner_margin(egui::Margin::same(8))
                             .show(ui, |ui| {
                                 ui.set_min_size(egui::Vec2::new(240.0, 160.0));
                                 if let Some(spectrum_data) =
@@ -1283,8 +1289,8 @@ impl PhantomlinkApp {
 
                     egui::Frame::none()
                         .fill(self.theme.card_bg)
-                        .rounding(egui::Rounding::same(8.0))
-                        .inner_margin(egui::Margin::symmetric(16.0, 10.0))
+                        .corner_radius(egui::CornerRadius::same(8))
+                        .inner_margin(egui::Margin::symmetric(16, 10))
                         .show(ui, |ui| {
                             ui.horizontal(|ui| {
                                 // Output label
@@ -1317,7 +1323,7 @@ impl PhantomlinkApp {
                                 if ui.is_rect_visible(bar_rect) {
                                     ui.painter().rect_filled(
                                         bar_rect,
-                                        egui::Rounding::same(3.0),
+                                        egui::CornerRadius::same(3),
                                         self.theme.bg_highlight,
                                     );
                                     let fill_width = bar_rect.width() * output.volume;
@@ -1327,7 +1333,7 @@ impl PhantomlinkApp {
                                     );
                                     ui.painter().rect_filled(
                                         fill_rect,
-                                        egui::Rounding::same(3.0),
+                                        egui::CornerRadius::same(3),
                                         label_color,
                                     );
                                 }

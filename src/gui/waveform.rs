@@ -48,7 +48,7 @@ impl WaveformDisplay {
             // Background
             painter.rect_filled(
                 rect,
-                egui::Rounding::same(2.0),
+                egui::CornerRadius::same(2),
                 egui::Color32::from_rgba_premultiplied(10, 15, 30, 200),
             );
 
@@ -86,8 +86,9 @@ impl WaveformDisplay {
             // Border
             painter.rect_stroke(
                 rect,
-                egui::Rounding::same(2.0),
+                egui::CornerRadius::same(2),
                 egui::Stroke::new(1.0, self.color),
+                egui::StrokeKind::Inside,
             );
         }
 
@@ -214,7 +215,7 @@ pub fn render_level_meter_advanced(
         // Background
         painter.rect_filled(
             rect,
-            egui::Rounding::same(2.0),
+            egui::CornerRadius::same(2),
             egui::Color32::from_rgba_premultiplied(20, 20, 30, 180),
         );
 
@@ -239,7 +240,7 @@ pub fn render_level_meter_advanced(
                     egui::Color32::from_rgb(80, 217, 176)
                 };
 
-                painter.rect_filled(level_rect, egui::Rounding::same(1.0), level_color);
+                painter.rect_filled(level_rect, egui::CornerRadius::same(1), level_color);
 
                 // Peak indicator
                 if peak > 0.0 {
@@ -279,7 +280,7 @@ pub fn render_level_meter_advanced(
                     egui::Color32::from_rgb(80, 217, 176)
                 };
 
-                painter.rect_filled(level_rect, egui::Rounding::same(1.0), level_color);
+                painter.rect_filled(level_rect, egui::CornerRadius::same(1), level_color);
 
                 // Peak indicator
                 if peak > 0.0 {
@@ -299,8 +300,9 @@ pub fn render_level_meter_advanced(
         // Border
         painter.rect_stroke(
             rect,
-            egui::Rounding::same(2.0),
+            egui::CornerRadius::same(2),
             egui::Stroke::new(1.0, egui::Color32::from_rgb(80, 217, 176)),
+            egui::StrokeKind::Inside,
         );
     }
 

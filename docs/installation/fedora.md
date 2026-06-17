@@ -14,7 +14,7 @@ sudo dnf install phantomlink
 
 Download the RPM from the releases page and install:
 ```bash
-sudo dnf install ./phantomlink-0.4.0-1.fc*.x86_64.rpm
+sudo dnf install ./phantomlink-0.4.1-1.fc*.x86_64.rpm
 ```
 
 ## Dependencies

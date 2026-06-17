@@ -253,37 +253,37 @@ impl WavelinkTheme {
 
         // Window styling
         style.visuals.window_stroke = egui::Stroke::new(2.0, self.bg_highlight);
-        style.visuals.window_rounding = egui::Rounding::same(12.0);
+        style.visuals.window_corner_radius = egui::CornerRadius::same(12);
 
         // Widget styling - Noninteractive
         style.visuals.widgets.noninteractive.bg_fill = self.input_bg;
         style.visuals.widgets.noninteractive.fg_stroke =
             egui::Stroke::new(1.0, self.text_secondary);
-        style.visuals.widgets.noninteractive.rounding = egui::Rounding::same(8.0);
+        style.visuals.widgets.noninteractive.corner_radius = egui::CornerRadius::same(8);
 
         // Widget styling - Inactive
         style.visuals.widgets.inactive.bg_fill = self.card_bg;
         style.visuals.widgets.inactive.fg_stroke = egui::Stroke::new(1.0, self.text_primary);
         style.visuals.widgets.inactive.bg_stroke = egui::Stroke::new(1.0, self.bg_highlight);
-        style.visuals.widgets.inactive.rounding = egui::Rounding::same(8.0);
+        style.visuals.widgets.inactive.corner_radius = egui::CornerRadius::same(8);
 
         // Widget styling - Hovered
         style.visuals.widgets.hovered.bg_fill = self.bg_highlight;
         style.visuals.widgets.hovered.fg_stroke = egui::Stroke::new(1.5, self.accent_secondary);
         style.visuals.widgets.hovered.bg_stroke = egui::Stroke::new(2.0, self.accent_primary);
-        style.visuals.widgets.hovered.rounding = egui::Rounding::same(8.0);
+        style.visuals.widgets.hovered.corner_radius = egui::CornerRadius::same(8);
 
         // Widget styling - Active/Pressed
         style.visuals.widgets.active.bg_fill = self.accent_primary;
         style.visuals.widgets.active.fg_stroke = egui::Stroke::new(2.0, self.bg_dark);
         style.visuals.widgets.active.bg_stroke = egui::Stroke::new(2.0, self.accent_glow);
-        style.visuals.widgets.active.rounding = egui::Rounding::same(8.0);
+        style.visuals.widgets.active.corner_radius = egui::CornerRadius::same(8);
 
         // Open widgets
         style.visuals.widgets.open.bg_fill = self.panel_bg;
         style.visuals.widgets.open.fg_stroke = egui::Stroke::new(1.5, self.accent_secondary);
         style.visuals.widgets.open.bg_stroke = egui::Stroke::new(2.0, self.accent_primary);
-        style.visuals.widgets.open.rounding = egui::Rounding::same(8.0);
+        style.visuals.widgets.open.corner_radius = egui::CornerRadius::same(8);
 
         // Text colors
         style.visuals.override_text_color = Some(self.text_primary);
@@ -304,11 +304,11 @@ impl WavelinkTheme {
         style.visuals.warn_fg_color = self.warning;
 
         // Menu/popup styling
-        style.visuals.menu_rounding = egui::Rounding::same(10.0);
+        style.visuals.menu_corner_radius = egui::CornerRadius::same(10);
         style.visuals.popup_shadow = egui::epaint::Shadow {
-            offset: egui::vec2(4.0, 8.0),
-            blur: 16.0,
-            spread: 2.0,
+            offset: [4, 8],
+            blur: 16,
+            spread: 2,
             color: egui::Color32::from_rgba_premultiplied(0, 0, 0, 100),
         };
 
@@ -316,8 +316,8 @@ impl WavelinkTheme {
         style.spacing.button_padding = egui::vec2(20.0, 14.0);
         style.spacing.item_spacing = egui::vec2(16.0, 12.0);
         style.spacing.indent = 28.0;
-        style.spacing.window_margin = egui::Margin::same(20.0);
-        style.spacing.menu_margin = egui::Margin::same(12.0);
+        style.spacing.window_margin = egui::Margin::same(20);
+        style.spacing.menu_margin = egui::Margin::same(12);
         style.spacing.slider_width = 24.0;
 
         ctx.set_style(style);

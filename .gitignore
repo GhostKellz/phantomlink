@@ -1,8 +1,7 @@
 # Rust
 /target
-target/
 **/*.rs.bk
-Cargo.lock
+
 
 # Editors
 .vscode/
@@ -16,7 +15,6 @@ Thumbs.db
 
 # Misc
 *.log
-CLAUDE.md
-TODO.md 
+CLAUDE.md 
 archive/
 tasks/

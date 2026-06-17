@@ -286,8 +286,8 @@ impl super::PhantomlinkApp {
                     egui::Frame::none()
                         .fill(self.theme.bg.linear_multiply(0.95 * alpha))
                         .stroke(egui::Stroke::new(1.5, border_color.linear_multiply(alpha)))
-                        .rounding(egui::Rounding::same(8.0))
-                        .inner_margin(egui::Margin::symmetric(12.0, 8.0))
+                        .corner_radius(egui::CornerRadius::same(8))
+                        .inner_margin(egui::Margin::symmetric(12, 8))
                         .show(ui, |ui| {
                             ui.set_max_width(280.0);
                             ui.horizontal(|ui| {
@@ -384,8 +384,8 @@ impl super::PhantomlinkApp {
             egui::Frame::none()
                 .fill(self.theme.translucent_panel_bg())
                 .stroke(egui::Stroke::new(1.0, self.theme.accent_primary))
-                .rounding(egui::Rounding::same(16.0))
-                .inner_margin(egui::Margin::same(20.0))
+                .corner_radius(egui::CornerRadius::same(16))
+                .inner_margin(egui::Margin::same(20))
                 .show(ui, |ui| {
                     ui.set_min_width(380.0);
 
@@ -435,7 +435,7 @@ impl super::PhantomlinkApp {
                                     if is_selected { 2.0 } else { 1.0 },
                                     if is_selected { self.theme.accent_glow } else { self.theme.bg_highlight }
                                 ))
-                                .rounding(egui::Rounding::same(6.0))
+                                .corner_radius(egui::CornerRadius::same(6))
                                 .min_size(egui::Vec2::new(110.0, 32.0));
 
                                 if ui.add(button).clicked() && !is_selected {
@@ -496,7 +496,7 @@ impl super::PhantomlinkApp {
                                     if is_selected { 2.0 } else { 1.0 },
                                     if is_selected { self.theme.accent_glow } else { self.theme.bg_highlight }
                                 ))
-                                .rounding(egui::Rounding::same(6.0))
+                                .corner_radius(egui::CornerRadius::same(6))
                                 .min_size(egui::Vec2::new(100.0, 28.0));
 
                                 if ui.add(button)
@@ -533,8 +533,8 @@ impl super::PhantomlinkApp {
                     ui.add_space(8.0);
                     egui::Frame::none()
                         .fill(self.theme.bg_highlight)
-                        .rounding(egui::Rounding::same(6.0))
-                        .inner_margin(egui::Margin::same(8.0))
+                        .corner_radius(egui::CornerRadius::same(6))
+                        .inner_margin(egui::Margin::same(8))
                         .show(ui, |ui| {
                             ui.horizontal(|ui| {
                                 ui.label(egui::RichText::new("Recommended:")
@@ -597,7 +597,7 @@ impl super::PhantomlinkApp {
                             } else {
                                 self.theme.input_bg
                             })
-                            .rounding(egui::Rounding::same(4.0));
+                            .corner_radius(egui::CornerRadius::same(4));
 
                             if ui.add(button).on_hover_text(preset.description()).clicked() {
                                 self.pipewire_preset = *preset;
@@ -971,8 +971,8 @@ impl super::PhantomlinkApp {
             egui::Frame::none()
                 .fill(self.theme.translucent_panel_bg())
                 .stroke(egui::Stroke::new(1.0, self.theme.accent_secondary))
-                .rounding(egui::Rounding::same(16.0))
-                .inner_margin(egui::Margin::same(20.0))
+                .corner_radius(egui::CornerRadius::same(16))
+                .inner_margin(egui::Margin::same(20))
                 .show(ui, |ui| {
                     ui.set_min_width(400.0);
 
@@ -991,8 +991,8 @@ impl super::PhantomlinkApp {
                     // GPU Status
                     egui::Frame::none()
                         .fill(self.theme.bg_highlight)
-                        .rounding(egui::Rounding::same(8.0))
-                        .inner_margin(egui::Margin::same(12.0))
+                        .corner_radius(egui::CornerRadius::same(8))
+                        .inner_margin(egui::Margin::same(12))
                         .show(ui, |ui| {
                             ui.horizontal(|ui| {
                                 let rtx_active = self.ghostwave.as_ref()
@@ -1072,7 +1072,7 @@ impl super::PhantomlinkApp {
                                 } else {
                                     self.theme.input_bg
                                 })
-                                .rounding(egui::Rounding::same(4.0));
+                                .corner_radius(egui::CornerRadius::same(4));
 
                                 if ui.add(button).on_hover_text(profile.description()).clicked() {
                                     self.ghostwave_profile = *profile;
@@ -1153,7 +1153,7 @@ impl super::PhantomlinkApp {
                                 } else {
                                     self.theme.input_bg
                                 })
-                                .rounding(egui::Rounding::same(4.0));
+                                .corner_radius(egui::CornerRadius::same(4));
 
                                 if ui.add(button).on_hover_text(backend.description()).clicked() {
                                     self.ghostwave_denoiser_backend = *backend;
@@ -1239,8 +1239,8 @@ impl super::PhantomlinkApp {
                                     40
                                 ))
                                 .stroke(egui::Stroke::new(1.0, self.theme.warning))
-                                .rounding(egui::Rounding::same(8.0))
-                                .inner_margin(egui::Margin::same(10.0))
+                                .corner_radius(egui::CornerRadius::same(8))
+                                .inner_margin(egui::Margin::same(10))
                                 .show(ui, |ui| {
                                     ui.horizontal(|ui| {
                                         ui.label(egui::RichText::new("⚠")
@@ -1303,8 +1303,8 @@ impl super::PhantomlinkApp {
                 1.0,
                 self.theme.error.linear_multiply(0.6),
             ))
-            .rounding(egui::Rounding::same(16.0))
-            .inner_margin(egui::Margin::same(20.0))
+            .corner_radius(egui::CornerRadius::same(16))
+            .inner_margin(egui::Margin::same(20))
             .show(ui, |ui| {
                 ui.horizontal(|ui| {
                     ui.label(egui::RichText::new("🎛").size(22.0).color(self.theme.error));
@@ -1406,7 +1406,7 @@ impl super::PhantomlinkApp {
                                         } else {
                                             theme_input_bg
                                         })
-                                        .rounding(egui::Rounding::same(4.0)),
+                                        .corner_radius(egui::CornerRadius::same(4)),
                                     )
                                     .on_hover_text(
                                         "Toggle 48V phantom power for condenser microphones",
@@ -1601,8 +1601,8 @@ impl super::PhantomlinkApp {
         egui::Frame::none()
             .fill(self.theme.translucent_panel_bg())
             .stroke(egui::Stroke::new(1.0, self.theme.bg_highlight))
-            .rounding(egui::Rounding::same(12.0))
-            .inner_margin(egui::Margin::same(16.0))
+            .corner_radius(egui::CornerRadius::same(12))
+            .inner_margin(egui::Margin::same(16))
             .show(ui, |ui| {
                 ui.horizontal(|ui| {
                     if ui

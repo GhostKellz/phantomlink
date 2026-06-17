@@ -7,8 +7,8 @@ PhantomLink is a professional audio mixer and interface control application for 
 ### User Guides
 - [Getting Started](getting-started.md) - Installation and initial setup
 - [Features Overview](features.md) - Complete feature documentation
-- [Scarlett Solo Setup](scarlett-setup.md) - Focusrite Scarlett Solo 4th Gen configuration
-- [GhostWave AI](ghostwave.md) - RTX-accelerated noise suppression
+- [Scarlett Solo Setup](integrations/scarlett.md) - Focusrite Scarlett Solo 4th Gen configuration
+- [GhostWave AI](integrations/ghostwave.md) - RTX-accelerated noise suppression
 
 ### Installation
 - [Arch Linux](installation/arch.md)
@@ -21,6 +21,10 @@ PhantomLink is a professional audio mixer and interface control application for 
 - [Advanced Denoising](advanced_denoising.md)
 - [Troubleshooting](troubleshooting.md)
 - [VST Plugin Support](vst_implementation.md)
+
+### Security
+- [Accepted Advisories](advisories/accepted.md) - Knowingly accepted advisories (currently none)
+- [Resolved Advisories](advisories/resolved.md) - Advisories cleared by dependency updates
 
 ## Quick Start
 
@@ -84,7 +88,7 @@ MIT License - See [LICENSE](../LICENSE) for details.
 
 ## Contributing
 
-Contributions welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+Contributions welcome! Please see [CONTRIBUTING.md](../CONTRIBUTING.md) for guidelines.
 
 ## Support
 

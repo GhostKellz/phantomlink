@@ -476,7 +476,7 @@ impl AudioEngine {
 
         // Input stream: capture and process audio
         let input_stream = input_device.build_input_stream(
-            &input_config,
+            input_config,
             move |data: &[f32], _| {
                 // Process input through all channels and mix
                 let mut mixed_output = vec![0.0; data.len()];
@@ -570,7 +570,7 @@ impl AudioEngine {
 
         // Output stream: play processed audio
         let output_stream = output_device.build_output_stream(
-            &output_config,
+            output_config,
             move |data: &mut [f32], _| {
                 // Fill output buffer from processed audio buffer
                 if let Ok(mut buffer) = audio_buffer_out.lock() {

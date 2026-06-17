@@ -6,10 +6,10 @@ Pop!_OS is based on Ubuntu, so installation is similar with some Pop-specific co
 
 ```bash
 # Download the .deb package
-wget https://github.com/ghostkellz/phantomlink/releases/latest/download/phantomlink_0.4.0_amd64.deb
+wget https://github.com/ghostkellz/phantomlink/releases/latest/download/phantomlink_0.4.1_amd64.deb
 
 # Install using apt
-sudo apt install ./phantomlink_0.4.0_amd64.deb
+sudo apt install ./phantomlink_0.4.1_amd64.deb
 ```
 
 Or double-click the .deb file to install via Eddy (Pop's package installer).
